@@ -73,10 +73,12 @@ None of the mitigations below is implemented yet. The companies in the examples 
 | 2026-11-30 | Use uv, Python 3.12, src layout | Fast, reproducible installs; src layout avoids accidental imports | Contributors need uv |
 | 2026-11-30 | Strict pyright and ruff from day one | Cheaper to keep types clean than to retrofit | More upfront annotation work |
 | 2026-11-30 | gitleaks in pre-commit and CI | The repo is public; secrets must never land in history | Slightly slower commits |
+| 2026-12-02 | Call the LLM through the provider's own SDK (provider not yet chosen) | Few dependencies; prompts and tool calls stay visible for audit | We write the agent loop; changing provider means a new adapter |
+| 2026-12-02 | UK Companies House as the first company registry | Public register with officer data and stated reuse terms | Needs an API key; UK only; officer data is personal data |
 
 ## Open questions
 
-- Which company registries and sanctions lists are usable under their terms?
+- Which sanctions lists, and which further company registries, are usable under their terms?
 - Which public AML policy documents go into the RAG corpus?
 - How should evals score memo faithfulness?
 - How will name matching handle aliases and transliterations?

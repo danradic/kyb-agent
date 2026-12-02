@@ -46,7 +46,16 @@ Copy `.env.example` to `.env` and add your own keys when AI features land. `.env
 
 ## Data sources & terms
 
-_Placeholder._ Each data source and its terms of use will be listed here, with credit, as it is added.
+Each data source and its terms of use are listed here, with credit, as it is added.
+
+### UK Companies House Public Data API
+
+Company and officer data from [Companies House](https://developer.company-information.service.gov.uk/). Terms checked on 2026-12-02.
+
+- **Reuse:** Companies House [states](https://www.gov.uk/guidance/companies-house-data-products): "We impose no rules or requirements on how the information on the public register is used". Users remain responsible for data protection, copyright and other law. No API-specific licence statement was found.
+- **Rate limit:** [600 requests per five minutes](https://developer-specs.company-information.service.gov.uk/guides/rateLimiting).
+- **API key:** required ([authorisation guide](https://developer-specs.company-information.service.gov.uk/guides/authorisation)).
+- **Personal data:** officer records name real people. This repository stores none; tests use made-up companies.
 
 ## Disclaimer
 
