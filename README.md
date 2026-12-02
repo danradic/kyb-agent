@@ -1,6 +1,6 @@
 # kyb-agent
 
-Compliance analysts spend hours checking company registries and sanctions lists to onboard a single business. `kyb-agent` is a Know Your Business (KYB) assistant that gathers that evidence, drafts an explainable risk memo, and leaves every decision to a human, who approves or rejects it. Every step is recorded in an audit log.
+Compliance analysts spend hours checking company registries and sanctions lists to onboard a single business. `kyb-agent` is planned as a Know Your Business (KYB) assistant that will gather that evidence, draft an explainable risk memo, and leave every decision to a human, who approves or rejects it. Every step will be recorded in an audit log.
 
 ## Status
 
