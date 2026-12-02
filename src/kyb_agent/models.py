@@ -37,3 +37,11 @@ class Officer(_Frozen):
     appointed_on: date | None = None
     resigned_on: date | None = None
     source: SourceRef
+
+
+class OfficerList(_Frozen):
+    """The result of an officer lookup. It has a source even when there are no officers."""
+
+    company_number: str
+    officers: tuple[Officer, ...]
+    source: SourceRef

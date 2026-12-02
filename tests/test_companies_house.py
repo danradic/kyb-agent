@@ -67,8 +67,9 @@ def test_list_officers_follows_pages(api: respx.MockRouter) -> None:
         content=fixture("officers_page_2.json")
     )
 
-    officers = run(lambda r: r.list_officers("ZZ000001"))
+    result = run(lambda r: r.list_officers("ZZ000001"))
 
+    officers = result.officers
     assert [o.name for o in officers] == ["TESTPERSON, Alex", "EXAMPLE, Sam"]
     assert officers[1].resigned_on == date(2024, 6, 30)
     assert "start_index=1" in str(officers[1].source.url)
@@ -143,3 +144,14 @@ def test_status_detail_is_kept(api: respx.MockRouter) -> None:
     company = run(lambda r: r.get_company("ZZ000001"))
 
     assert company.status_detail == "active-proposal-to-strike-off"
+
+
+def test_empty_officer_list_still_has_a_source(api: respx.MockRouter) -> None:
+    api.get(OFFICERS_PATH).respond(json={"total_results": 0, "items": []})
+
+    result = run(lambda r: r.list_officers("ZZ000001"))
+
+    assert result.officers == ()
+    assert result.company_number == "ZZ000001"
+    assert OFFICERS_PATH in str(result.source.url)
+    assert result.source.retrieved_at == NOW

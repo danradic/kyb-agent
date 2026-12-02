@@ -12,7 +12,7 @@ from http import HTTPStatus
 import httpx
 from pydantic import BaseModel, SecretStr, ValidationError
 
-from kyb_agent.models import Company, Officer, SourceRef
+from kyb_agent.models import Company, Officer, OfficerList, SourceRef
 from kyb_agent.registry.base import (
     CompanyNotFoundError,
     InvalidCompanyNumberError,
@@ -107,20 +107,29 @@ class CompaniesHouseRegistry:
             source=self._source(response),
         )
 
-    async def list_officers(self, company_number: str) -> list[Officer]:
-        """Return all officers, including resigned ones, or raise. Never a partial list."""
+    async def list_officers(self, company_number: str) -> OfficerList:
+        """Return all officers, including resigned ones, or raise. Never a partial list.
+
+        The result's source is the first page. Each officer cites the page it came from.
+        """
         number = _normalise_number(company_number)
         officers: list[Officer] = []
+        first_source: SourceRef | None = None
         for _ in range(MAX_OFFICER_PAGES):
-            page, total = await self._officer_page(number, start_index=len(officers))
+            page, total, source = await self._officer_page(number, start_index=len(officers))
+            first_source = first_source or source
             officers.extend(page)
             if len(officers) >= total:
-                return officers
+                return OfficerList(
+                    company_number=number, officers=tuple(officers), source=first_source
+                )
             if not page:
                 break
         raise UpstreamError("Could not retrieve the complete officer list")
 
-    async def _officer_page(self, number: str, start_index: int) -> tuple[list[Officer], int]:
+    async def _officer_page(
+        self, number: str, start_index: int
+    ) -> tuple[list[Officer], int, SourceRef]:
         response = await self._get(
             f"/company/{number}/officers",
             params={"items_per_page": PAGE_SIZE, "start_index": start_index},
@@ -137,7 +146,7 @@ class CompaniesHouseRegistry:
             )
             for item in payload.items
         ]
-        return officers, payload.total_results
+        return officers, payload.total_results, source
 
     async def _get(self, path: str, params: dict[str, int] | None = None) -> httpx.Response:
         try:

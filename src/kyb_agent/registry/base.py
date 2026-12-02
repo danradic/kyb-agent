@@ -2,7 +2,7 @@
 
 from typing import Protocol
 
-from kyb_agent.models import Company, Officer
+from kyb_agent.models import Company, OfficerList
 
 
 class RegistryError(Exception):
@@ -30,4 +30,4 @@ class CompanyRegistry(Protocol):
 
     async def get_company(self, company_number: str) -> Company: ...
 
-    async def list_officers(self, company_number: str) -> list[Officer]: ...
+    async def list_officers(self, company_number: str) -> OfficerList: ...

@@ -36,7 +36,7 @@ flowchart LR
     gate -.-> log
 ```
 
-- `src/kyb_agent/models.py`: `Company` and `Officer` each carry a required `SourceRef` (URL and `retrieved_at`). The URL is the API request, which needs a key to open.
+- `src/kyb_agent/models.py`: `Company`, `Officer` and `OfficerList` each carry a required `SourceRef` (URL and `retrieved_at`). The URL is the API request, which needs a key to open.
 - `src/kyb_agent/registry/`: the `CompanyRegistry` protocol and the Companies House client. It reads company profiles and officer lists, and does not throttle or retry.
 - `src/kyb_agent/config.py`: settings from environment variables.
 
