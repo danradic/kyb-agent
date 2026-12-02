@@ -127,3 +127,19 @@ def test_invalid_number_sends_no_request(api: respx.MockRouter, number: str) -> 
         run(lambda r: r.get_company(number))
 
     assert not api.calls
+
+
+def test_status_detail_is_kept(api: respx.MockRouter) -> None:
+    api.get(PROFILE_PATH).respond(
+        json={
+            "company_number": "ZZ000001",
+            "company_name": "BRACKENFOLD TRADING LTD",
+            "type": "ltd",
+            "company_status": "active",
+            "company_status_detail": "active-proposal-to-strike-off",
+        }
+    )
+
+    company = run(lambda r: r.get_company("ZZ000001"))
+
+    assert company.status_detail == "active-proposal-to-strike-off"

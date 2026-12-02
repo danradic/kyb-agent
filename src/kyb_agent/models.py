@@ -23,6 +23,7 @@ class Company(_Frozen):
     name: str
     company_type: str
     status: str | None = None
+    status_detail: str | None = None
     incorporated_on: date | None = None
     dissolved_on: date | None = None
     source: SourceRef

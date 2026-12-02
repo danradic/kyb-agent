@@ -31,6 +31,7 @@ class _CompanyPayload(BaseModel):
     company_name: str
     type: str
     company_status: str | None = None
+    company_status_detail: str | None = None
     date_of_creation: date | None = None
     date_of_cessation: date | None = None
 
@@ -100,6 +101,7 @@ class CompaniesHouseRegistry:
             name=payload.company_name,
             company_type=payload.type,
             status=payload.company_status,
+            status_detail=payload.company_status_detail,
             incorporated_on=payload.date_of_creation,
             dissolved_on=payload.date_of_cessation,
             source=self._source(response),
