@@ -122,7 +122,7 @@ def test_timeout_is_an_upstream_error(api: respx.MockRouter) -> None:
         run(lambda r: r.get_company("ZZ000001"))
 
 
-@pytest.mark.parametrize("number", ["", "../search", "ZZ000001?x=1", "123456789"])
+@pytest.mark.parametrize("number", ["", "../search", "ZZ000001?x=1", "123456789", "6", "1234567"])
 def test_invalid_number_sends_no_request(api: respx.MockRouter, number: str) -> None:
     with pytest.raises(InvalidCompanyNumberError):
         run(lambda r: r.get_company(number))

@@ -23,7 +23,7 @@ from kyb_agent.registry.base import (
 BASE_URL = "https://api.company-information.service.gov.uk"
 PAGE_SIZE = 50
 MAX_OFFICER_PAGES = 20
-_COMPANY_NUMBER = re.compile(r"[A-Z0-9]{1,8}")
+_COMPANY_NUMBER = re.compile(r"[A-Z0-9]{8}")
 
 
 class _CompanyPayload(BaseModel):
@@ -56,7 +56,9 @@ def _normalise_number(company_number: str) -> str:
     """Validate before the value is placed in a URL path."""
     number = company_number.strip().upper()
     if not _COMPANY_NUMBER.fullmatch(number):
-        raise InvalidCompanyNumberError("Company number must be 1 to 8 letters or digits")
+        raise InvalidCompanyNumberError(
+            "Company number must be 8 letters or digits, including any leading zeros"
+        )
     return number
 
 
