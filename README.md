@@ -44,6 +44,8 @@ uv run pre-commit install  # enable secret scanning + lint hooks
 
 Settings are read from environment variables. To use a file, copy `.env.example` to `.env` (git-ignored), add your own keys and run commands with `uv run --env-file .env`. Tests need no keys.
 
+To check the client against the live API, run `uv run --env-file .env python -m kyb_agent.live_check`.
+
 ## Data sources & terms
 
 Each data source and its terms of use are listed here, with credit, as it is added.

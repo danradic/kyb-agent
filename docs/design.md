@@ -42,6 +42,8 @@ flowchart LR
 
 Automated tests use mocked responses written from the official specification. A manual live lookup on 2026-12-02 (one dissolved company: profile and two pages of officers) succeeded. Live error responses have not been checked.
 
+`src/kyb_agent/live_check.py` repeats that lookup from `.github/workflows/live-registry-check.yml`, weekly or on demand, with the key held in a GitHub environment limited to `main`. The workflow has not run yet.
+
 | Component | Status |
 |---|---|
 | Project tooling and CI | Done |
@@ -95,6 +97,7 @@ Only part of one mitigation below is implemented. The companies in the examples 
 | 2026-11-30 | gitleaks in pre-commit and CI | The repo is public; secrets must never land in history | Slightly slower commits |
 | 2026-12-02 | Call the LLM through the provider's own SDK (provider not yet chosen) | Few dependencies; prompts and tool calls stay visible for audit | We write the agent loop; changing provider means a new adapter |
 | 2026-12-02 | UK Companies House as the first company registry | Public register with officer data and stated reuse terms | Needs an API key; UK only; officer data is personal data |
+| 2026-12-02 | Check the live API in a separate scheduled workflow | Keeps CI mocked and keyless; detects changes in the live API | A second API key stored in GitHub; logs are public, so output is minimal |
 
 ## Open questions
 
