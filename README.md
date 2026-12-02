@@ -6,12 +6,12 @@ Compliance analysts spend hours checking company registries and sanctions lists 
 
 ## Status
 
-Work in progress. This is a skeleton: project tooling, CI and docs only. There are no AI features yet.
+Work in progress. So far there is project tooling, CI, docs and a Companies House client tested against mocked responses. There are no AI features yet.
 
 | Component | Status |
 |---|---|
 | Project tooling and CI | Done |
-| Company registry lookup | Planned |
+| Company registry lookup | In progress |
 | Sanctions screening | Planned |
 | Policy retrieval (RAG) | Planned |
 | Risk memo drafting | Planned |
@@ -42,7 +42,7 @@ uv run pyright           # type check
 uv run pre-commit install  # enable secret scanning + lint hooks
 ```
 
-Copy `.env.example` to `.env` and add your own keys when AI features land. `.env` is git-ignored.
+Settings are read from environment variables. To use a file, copy `.env.example` to `.env` (git-ignored), add your own keys and run commands with `uv run --env-file .env`. Tests need no keys.
 
 ## Data sources & terms
 

@@ -1,10 +1,13 @@
 # kyb-agent
 
-A KYB (Know Your Business) compliance assistant. It gathers registry and sanctions evidence, drafts an explainable risk memo, requires a human to approve or reject every decision, and keeps an audit log. The repo is public. Currently a skeleton with no AI features: the above describes the intended design.
+A KYB (Know Your Business) compliance assistant. It gathers registry and sanctions evidence, drafts an explainable risk memo, requires a human to approve or reject every decision, and keeps an audit log. The repo is public. Currently a skeleton with a company registry client and no AI features: the above describes the intended design.
 
 ## Layout
 
 - `src/kyb_agent/`: package source
+  - `models.py`: evidence models with source references
+  - `config.py`: settings from the environment
+  - `registry/`: registry interface and Companies House client
 - `tests/`: tests
 - `docs/design.md`: design, component status, decisions log
 
