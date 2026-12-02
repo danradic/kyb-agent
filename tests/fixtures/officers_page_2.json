@@ -1,0 +1,12 @@
+{
+  "total_results": 2,
+  "start_index": 1,
+  "items": [
+    {
+      "name": "EXAMPLE, Sam",
+      "officer_role": "secretary",
+      "appointed_on": "2020-01-15",
+      "resigned_on": "2024-06-30"
+    }
+  ]
+}
