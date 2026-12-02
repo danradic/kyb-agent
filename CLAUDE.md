@@ -1,6 +1,6 @@
 # kyb-agent
 
-Portfolio project: a KYB (Know Your Business) compliance assistant agent. It gathers registry and sanctions evidence, drafts an explainable risk memo, and a human approves or rejects every decision, with an audit log. The repo is public. Currently a skeleton with no AI features.
+A KYB (Know Your Business) compliance assistant. It gathers registry and sanctions evidence, drafts an explainable risk memo, requires a human to approve or reject every decision, and keeps an audit log. The repo is public. Currently a skeleton with no AI features: the above describes the intended design.
 
 ## Planned architecture
 
@@ -35,5 +35,5 @@ If `python.exe` in `.venv` is blocked too, rebuild `.venv` with a signed python.
 
 - Never commit secrets. Keys go in `.env` (git-ignored); only `.env.example` with empty placeholders is tracked.
 - Public data and made-up test companies only. No real customer data.
-- No code, data or internal details from any former employer.
+- No proprietary or confidential material from any third party.
 - Credit each data source and its terms in the README.
