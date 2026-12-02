@@ -1,10 +1,23 @@
 # kyb-agent
 
+[![CI](https://github.com/danradic/kyb-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/danradic/kyb-agent/actions/workflows/ci.yml)
+
 Compliance analysts spend hours checking company registries and sanctions lists to onboard a single business. `kyb-agent` is planned as a Know Your Business (KYB) assistant that will gather that evidence, draft an explainable risk memo, and leave every decision to a human, who approves or rejects it. Every step will be recorded in an audit log.
 
 ## Status
 
 Work in progress. This is a skeleton: project tooling, CI and docs only. There are no AI features yet.
+
+| Component | Status |
+|---|---|
+| Project tooling and CI | Done |
+| Company registry lookup | Planned |
+| Sanctions screening | Planned |
+| Policy retrieval (RAG) | Planned |
+| Risk memo drafting | Planned |
+| Human approval gate | Planned |
+| Audit log | Planned |
+| Evals | Planned |
 
 ## Planned architecture
 
@@ -22,7 +35,7 @@ Requires [uv](https://docs.astral.sh/uv/) and Python 3.12.
 
 ```bash
 uv sync                  # install dependencies
-uv run pytest            # tests
+uv run python -m pytest  # tests
 uv run ruff check        # lint
 uv run ruff format       # format
 uv run pyright           # type check

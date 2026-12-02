@@ -20,7 +20,18 @@ KYB onboarding requires analysts to check company registries and sanctions lists
 
 ## Architecture
 
-_Placeholder. To be filled in as components are built._
+_The architecture description is a placeholder, to be filled in as components are built._
+
+| Component | Status |
+|---|---|
+| Project tooling and CI | Done |
+| Company registry lookup | Planned |
+| Sanctions screening | Planned |
+| Policy retrieval (RAG) | Planned |
+| Risk memo drafting | Planned |
+| Human approval gate | Planned |
+| Audit log | Planned |
+| Evals | Planned |
 
 ## Model limitations and mitigations
 
