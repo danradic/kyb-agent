@@ -6,7 +6,7 @@ Compliance analysts spend hours checking company registries and sanctions lists 
 
 ## Status
 
-Work in progress. So far there is project tooling, CI, docs and a Companies House client tested against mocked responses. There are no AI features yet.
+Work in progress. So far there is project tooling, CI, docs and a Companies House client with mocked tests and one manual live check. There are no AI features yet.
 
 | Component | Status |
 |---|---|
