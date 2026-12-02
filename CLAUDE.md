@@ -22,6 +22,8 @@ Source lives in `src/kyb_agent/`, tests in `tests/`, design notes in `docs/desig
 
 On this Windows machine `uv run pytest` is blocked by Application Control; use `uv run python -m pytest` locally.
 
+If `python.exe` in `.venv` is blocked too, rebuild `.venv` with a signed python.org Python 3.12: remove `.venv`, run `py -3.12 -m venv .venv`, then `uv sync --locked`.
+
 ## Coding rules
 
 - Type hints everywhere (pyright strict).
