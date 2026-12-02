@@ -1,0 +1,9 @@
+{
+  "company_number": "ZZ000001",
+  "company_name": "BRACKENFOLD TRADING LTD",
+  "type": "ltd",
+  "company_status": "active",
+  "date_of_creation": "2019-04-01",
+  "can_file": true,
+  "links": { "self": "/company/ZZ000001" }
+}

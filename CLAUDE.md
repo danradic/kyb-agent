@@ -1,6 +1,15 @@
 # kyb-agent
 
-Portfolio project: a KYB (Know Your Business) compliance assistant agent. It gathers registry and sanctions evidence, drafts an explainable risk memo, and a human approves or rejects every decision, with an audit log. The repo is public. Currently a skeleton with no AI features.
+A KYB (Know Your Business) compliance assistant. It gathers registry and sanctions evidence, drafts an explainable risk memo, requires a human to approve or reject every decision, and keeps an audit log. The repo is public. Currently a skeleton with a company registry client and no AI features: the above describes the intended design.
+
+## Layout
+
+- `src/kyb_agent/`: package source
+  - `models.py`: evidence models with source references
+  - `config.py`: settings from the environment
+  - `registry/`: registry interface and Companies House client
+- `tests/`: tests
+- `docs/design.md`: design, component status, decisions log
 
 ## Planned architecture
 
@@ -10,30 +19,41 @@ Portfolio project: a KYB (Know Your Business) compliance assistant agent. It gat
 - Audit log of tool calls, sources and decisions
 - Evals
 
-Source lives in `src/kyb_agent/`, tests in `tests/`, design notes in `docs/design.md`.
+## Invariants
+
+These apply to all code as it is built.
+
+- The model never has a tool that can approve or reject.
+- Every fact a tool returns carries a source URL and a `retrieved_at` timestamp.
+- The audit log is append-only.
 
 ## Commands
 
 - `uv sync`: install dependencies
-- `uv run pytest`: run tests
+- `uv run python -m pytest`: run tests
 - `uv run ruff check`: lint
 - `uv run ruff format`: format
 - `uv run pyright`: type check
 
-On this Windows machine `uv run pytest` is blocked by Application Control; use `uv run python -m pytest` locally.
+## Adding a tool
 
-If `python.exe` in `.venv` is blocked too, rebuild `.venv` with a signed python.org Python 3.12: remove `.venv`, run `py -3.12 -m venv .venv`, then `uv sync --locked`.
+1. Model: Pydantic types, each fact traceable to a source.
+2. Interface: a `Protocol` the rest of the code depends on.
+3. Implementation: timeouts and explicit error types.
+4. Tests: mocked, with made-up companies.
+5. `docs/design.md`: add or update the component row.
+6. `README.md`: add the data source, with credit and terms.
 
 ## Coding rules
 
 - Type hints everywhere (pyright strict).
 - Small functions with one job.
-- Tests mock external APIs. No network access in tests.
-- Run ruff and pyright before committing. Use conventional commit messages, in small commits.
+- Tests mock all network calls. No network access in tests.
+- Run ruff, pyright and tests before committing. Use conventional commit messages, in small commits.
 
 ## Public-repo rules
 
 - Never commit secrets. Keys go in `.env` (git-ignored); only `.env.example` with empty placeholders is tracked.
 - Public data and made-up test companies only. No real customer data.
-- No code, data or internal details from any former employer.
+- No proprietary or confidential material from any third party.
 - Credit each data source and its terms in the README.
