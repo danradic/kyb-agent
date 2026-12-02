@@ -39,8 +39,9 @@ def test_empty_variables_count_as_unset(monkeypatch: pytest.MonkeyPatch) -> None
     assert Settings().http_timeout_seconds == 10.0
 
 
-def test_rejects_a_non_positive_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("KYB_HTTP_TIMEOUT_SECONDS", "0")
+@pytest.mark.parametrize("value", ["0", "-1", "inf", "nan"])
+def test_rejects_an_unusable_timeout(monkeypatch: pytest.MonkeyPatch, value: str) -> None:
+    monkeypatch.setenv("KYB_HTTP_TIMEOUT_SECONDS", value)
 
     with pytest.raises(ValidationError):
         Settings()

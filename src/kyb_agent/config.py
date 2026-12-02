@@ -13,4 +13,4 @@ class Settings(BaseSettings):
         default=None, validation_alias="COMPANIES_HOUSE_API_KEY"
     )
     model_name: str | None = None
-    http_timeout_seconds: float = Field(default=10.0, gt=0)
+    http_timeout_seconds: float = Field(default=10.0, gt=0, allow_inf_nan=False)
