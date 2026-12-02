@@ -98,6 +98,8 @@ class CompaniesHouseRegistry:
         number = _normalise_number(company_number)
         response = await self._get(f"/company/{number}")
         payload = _parse(_CompanyPayload, response)
+        if payload.company_number.upper() != number:
+            raise UpstreamError("Companies House returned a different company")
         return Company(
             number=payload.company_number,
             name=payload.company_name,
@@ -153,7 +155,11 @@ class CompaniesHouseRegistry:
     async def _get(self, path: str, params: dict[str, int] | None = None) -> httpx.Response:
         try:
             response = await self._client.get(
-                f"{BASE_URL}{path}", params=params, auth=self._auth, timeout=self._timeout
+                f"{BASE_URL}{path}",
+                params=params,
+                auth=self._auth,
+                timeout=self._timeout,
+                follow_redirects=False,
             )
         except httpx.HTTPError as error:
             raise UpstreamError(

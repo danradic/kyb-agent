@@ -28,9 +28,11 @@ def fixture(name: str) -> bytes:
     return (FIXTURES / name).read_bytes()
 
 
-def run[T](call: Callable[[CompaniesHouseRegistry], Awaitable[T]]) -> T:
+def run[T](
+    call: Callable[[CompaniesHouseRegistry], Awaitable[T]], follow_redirects: bool = False
+) -> T:
     async def main() -> T:
-        async with httpx.AsyncClient() as client:
+        async with httpx.AsyncClient(follow_redirects=follow_redirects) as client:
             registry = CompaniesHouseRegistry(client, SecretStr("made-up-key"), clock=lambda: NOW)
             return await call(registry)
 
@@ -155,3 +157,20 @@ def test_empty_officer_list_still_has_a_source(api: respx.MockRouter) -> None:
     assert result.company_number == "ZZ000001"
     assert OFFICERS_PATH in str(result.source.url)
     assert result.source.retrieved_at == NOW
+
+
+def test_redirect_is_not_followed_even_if_the_client_allows_it(api: respx.MockRouter) -> None:
+    api.get(PROFILE_PATH).respond(301, headers={"Location": "/company/ZZ000002"})
+    # An unregistered redirect target would raise if it were requested.
+
+    with pytest.raises(UpstreamError, match="301"):
+        run(lambda r: r.get_company("ZZ000001"), follow_redirects=True)
+
+    assert len(api.calls) == 1
+
+
+def test_record_for_another_company_is_rejected(api: respx.MockRouter) -> None:
+    api.get("/company/ZZ000002").respond(content=fixture("company_profile.json"))
+
+    with pytest.raises(UpstreamError, match="different company"):
+        run(lambda r: r.get_company("ZZ000002"))
