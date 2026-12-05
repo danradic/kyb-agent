@@ -24,7 +24,7 @@ Reviewed retrospectively on 2026-12-05; these were not recorded as weighed at th
 
 Run the live check in its own workflow, weekly and on demand. CI stays mocked and keyless.
 
-A live check over replayed recordings or consumer-side contracts because neither, by itself, shows that the live third-party API has changed. A separate workflow over live calls in CI keeps the key away from pull requests.
+Retrospective comparison (2026-12-05): a live check over replayed recordings or consumer-side contracts because neither, by itself, shows that the live third-party API has changed. A separate workflow over live calls in CI keeps the key away from pull requests.
 
 ## Consequences
 

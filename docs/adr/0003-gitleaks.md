@@ -10,7 +10,7 @@ Accepted
 
 ## Context
 
-The repo is public, and secrets must never land in history.
+The repo is public, and secrets must never land in history. In CI, the gitleaks GitHub Action was replaced with the command line tool because its push scan failed on a root commit (commit b7c71bc).
 
 ## Options considered
 
@@ -24,7 +24,7 @@ Reviewed retrospectively on 2026-12-05; these were not recorded as weighed at th
 
 Scan with gitleaks in pre-commit and in CI.
 
-gitleaks over GitHub scanning alone because it can stop a secret before it is committed. Over detect-secrets because CI scans the full history and a new repo needs no baseline. Over TruffleHog because blocking any candidate matters more here than verifying it. GitHub scanning can complement it.
+Retrospective comparison (2026-12-05): gitleaks over GitHub scanning alone because it runs before a commit and in our own CI. GitHub secret scanning and push protection are also enabled on this repo and complement it. Over detect-secrets because CI scans the full history and a new repo needs no baseline. TruffleHog could also do this job; its verification was not needed.
 
 ## Consequences
 

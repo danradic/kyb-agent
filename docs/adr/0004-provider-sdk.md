@@ -23,7 +23,7 @@ Reviewed retrospectively on 2026-12-05; these were not recorded as weighed at th
 
 Use the provider's own SDK. It means few dependencies, and prompts and tool calls stay visible for audit.
 
-The provider SDK over LangGraph and LiteLLM because each adds a dependency and a layer between the code and what is sent to the model.
+Retrospective comparison (2026-12-05): The provider SDK over LangGraph because LangGraph adds an orchestration dependency whose persistence and human-in-the-loop features are not needed yet, although the approval gate may call for them. Over LiteLLM because it adds a layer between the code and the request sent to the model.
 
 ## Consequences
 
