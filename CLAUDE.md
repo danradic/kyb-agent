@@ -21,7 +21,8 @@ A KYB (Know Your Business) compliance assistant. It gathers registry and sanctio
 
 ## Planned architecture
 
-- Tool calling: company registry lookup and sanctions screening
+- Case flow controlled by code: registry lookup, sanctions screening, rules, memo, review (see `docs/design.md`)
+- Tool calling: a bounded, read-only agent step that follows up gaps
 - RAG over public AML policy documents
 - Human approval gate before any decision
 - Audit log of tool calls, sources and decisions

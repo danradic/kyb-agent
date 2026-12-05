@@ -12,3 +12,4 @@ Copy [template.md](template.md) to the next number. Records are not rewritten: t
 | [0004. Call the LLM through the provider's own SDK](0004-provider-sdk.md) | 2026-12-02 | Accepted |
 | [0005. Check the live registry API in a separate workflow](0005-scheduled-live-check.md) | 2026-12-02 | Accepted |
 | [0006. Pin GitHub Actions and verify the gitleaks download](0006-pin-ci-downloads.md) | 2026-12-02 | Accepted |
+| [0007. Code controls the order of the case flow](0007-code-controlled-case-flow.md) | 2026-12-05 | Accepted |
