@@ -68,7 +68,7 @@ Code will control the order of the steps, so a model cannot skip a check.
 
 | # | Step | Done by |
 |---|---|---|
-| 1 | Open a case from a company number | Code |
+| 1 | Create a case from a company number | Code |
 | 2 | Fetch the company profile and officers (later, people with significant control) | Code |
 | 3 | Screen names against sanctions lists | Code finds candidate matches. A model may later suggest which look unrelated, but dismisses none |
 | 4 | Apply risk rules, such as company status and ownership thresholds | Code |
@@ -87,8 +87,8 @@ Planned. Code and analyst actions will set the state; a model never will.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> OPEN
-    OPEN --> GATHERING
+    [*] --> CREATED
+    CREATED --> GATHERING
     GATHERING --> DRAFTING
     GATHERING --> FAILED
     DRAFTING --> AWAITING_REVIEW
@@ -104,7 +104,7 @@ stateDiagram-v2
 
 | State | Meaning |
 |---|---|
-| `OPEN` | Created from a company number |
+| `CREATED` | The default for a new case, made from a company number |
 | `GATHERING` | Steps 2 to 5 are running |
 | `DRAFTING` | Steps 6 and 7 are running |
 | `AWAITING_REVIEW` | Waiting for the analyst |
