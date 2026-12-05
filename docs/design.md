@@ -49,7 +49,7 @@ Automated tests use mocked responses written from the official specification. A 
 |---|---|
 | Project tooling and CI | Done |
 | Company registry lookup | In progress |
-| Case flow and states | Planned |
+| Case flow and statuses | Planned |
 | Sanctions screening | Planned |
 | Risk rules | Planned |
 | Policy retrieval (RAG) | Planned |
@@ -77,48 +77,44 @@ Code will control the order of the steps, so a model cannot skip a check.
 | 7 | Check the citations | Code rejects missing or unknown ones. A second model call checks that the source supports the claim, and flags unsupported claims to the analyst without removing them |
 | 8 | Approve, reject or request more information | Analyst |
 
-A bounded agent step may later follow up gaps, such as looking up a corporate officer's own company, with read-only tools and a capped loop. That example needs an extra officer field or a company name search, neither of which exists. It will have no tool that approves, rejects or changes a case state.
+A bounded agent step may later follow up gaps, such as looking up a corporate officer's own company, with read-only tools and a capped loop. That example needs an extra officer field or a company name search, neither of which exists. It will have no tool that approves, rejects or changes a case status.
 
 A failed or incomplete lookup will appear in the memo as a gap, never as "nothing found". Every step will be written to the audit log.
 
-### Case states
+### Case statuses
 
-Planned. Code and analyst actions will set the state; a model never will.
+Planned. Code and analyst actions will set the status; a model never will.
+
+These are this project's own statuses, not an official standard. The names are informed by a small sample of vendor documentation ([HIFI](https://docs.hifi.com/kyc/kyb-status), [Tazapay](https://support.tazapay.com/what-do-tazapay-kyb-statuses-mean), [Bridge](https://support.bridge.xyz/articles/6523574169-what-kyc-and-kyb-statuses-should-i-expect), read 2026-12-05), none of which uses exactly this set. The UK regulations read for this ([28](https://www.legislation.gov.uk/uksi/2017/692/regulation/28), [30](https://www.legislation.gov.uk/uksi/2017/692/regulation/30), [31](https://www.legislation.gov.uk/uksi/2017/692/regulation/31), [35](https://www.legislation.gov.uk/uksi/2017/692/regulation/35), [40](https://www.legislation.gov.uk/uksi/2017/692/regulation/40)) name no case statuses.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> CREATED
-    CREATED --> GATHERING
-    GATHERING --> DRAFTING
-    GATHERING --> FAILED
-    DRAFTING --> AWAITING_REVIEW
-    DRAFTING --> FAILED
-    FAILED --> GATHERING
-    AWAITING_REVIEW --> APPROVED
-    AWAITING_REVIEW --> REJECTED
-    AWAITING_REVIEW --> INFO_REQUESTED
-    INFO_REQUESTED --> GATHERING
+    [*] --> PENDING
+    PENDING --> IN_REVIEW
+    IN_REVIEW --> APPROVED
+    IN_REVIEW --> REJECTED
+    IN_REVIEW --> INFORMATION_REQUESTED
+    INFORMATION_REQUESTED --> PENDING
     APPROVED --> [*]
     REJECTED --> [*]
 ```
 
-| State | Meaning |
+| Status | Meaning |
 |---|---|
-| `CREATED` | The default for a new case, made from a company number |
-| `GATHERING` | Steps 2 to 5 are running |
-| `DRAFTING` | Steps 6 and 7 are running |
-| `AWAITING_REVIEW` | Waiting for the analyst |
-| `INFO_REQUESTED` | The analyst wants more evidence |
+| `PENDING` | The default for a new case. Not yet ready for the analyst: steps 2 to 7 have not finished |
+| `IN_REVIEW` | With the analyst |
+| `INFORMATION_REQUESTED` | The analyst wants more evidence |
 | `APPROVED` | Analyst decision; final |
 | `REJECTED` | Analyst decision; final |
-| `FAILED` | No usable memo could be produced; can be retried |
 
-- Only an analyst action can move a case to `APPROVED` or `REJECTED`, and only from `AWAITING_REVIEW`.
+- Only an analyst action can move a case to `APPROVED` or `REJECTED`, and only from `IN_REVIEW`.
+- A case cannot be approved while a required check is incomplete. It can still be rejected, or more information requested.
 - Any transition not in the diagram is an error.
 - Each transition will be logged: from, to, who and when.
 - A decided case does not reopen. A later review is a new case.
-- Gaps and possible matches are data on a case, not states. A case with gaps can reach review if the memo shows them.
-- A risk rating, if any, belongs to the memo, not the case state.
+- Processing progress (the current step and any error) is recorded on the case, separately from its status. A case whose processing fails stays `PENDING` with the error shown, and can be retried.
+- Gaps and possible matches are data on a case, not statuses. A case with gaps can reach review if the memo shows them.
+- A risk rating, if any, belongs to the memo, not the case status.
 
 ## Model limitations and mitigations
 
@@ -164,8 +160,9 @@ Terms are defined in the [glossary](glossary.md).
 
 - Which sanctions lists, and which further company registries, are usable under their terms?
 - Which public AML policy documents go into the RAG corpus?
-- Can an analyst approve a case with gaps, for example when sanctions screening did not complete?
-- Is a separate escalation to a second reviewer needed?
+- Which checks are required before a case can be approved?
+- Is a separate escalation to a second reviewer needed? For politically exposed persons, [regulation 35](https://www.legislation.gov.uk/uksi/2017/692/regulation/35) requires senior management approval.
+- How will record retention and deletion duties, such as in [regulation 40](https://www.legislation.gov.uk/uksi/2017/692/regulation/40), fit with an append-only audit log?
 - How should evals score memo faithfulness?
 - How will name matching handle aliases and transliterations?
 - Which officer fields does screening need to tell a name match from a target match?
