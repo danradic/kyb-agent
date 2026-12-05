@@ -88,16 +88,12 @@ Only part of one mitigation below is implemented. The companies in the examples 
 - Reviewers may approve drafts without checking them, especially under time pressure.
 - Pass rates will only describe the cases tested.
 
-## Decisions log
+## Decisions
 
-| Date | Decision | Why | Trade-off |
-|------|----------|-----|-----------|
-| 2026-11-30 | Use uv, Python 3.12, src layout | Fast, reproducible installs; src layout avoids accidental imports | Contributors need uv |
-| 2026-11-30 | Strict pyright and ruff from day one | Cheaper to keep types clean than to retrofit | More upfront annotation work |
-| 2026-11-30 | gitleaks in pre-commit and CI | The repo is public; secrets must never land in history | Slightly slower commits |
-| 2026-12-02 | Call the LLM through the provider's own SDK (provider not yet chosen) | Few dependencies; prompts and tool calls stay visible for audit | We write the agent loop; changing provider means a new adapter |
-| 2026-12-02 | UK Companies House as the first company registry | Public register with officer data and stated reuse terms | Needs an API key; UK only; officer data is personal data |
-| 2026-12-02 | Check the live API in a separate scheduled workflow | Keeps CI mocked and keyless; detects changes in the live API | A second API key stored in GitHub; logs are public, so output is minimal |
+- [Architecture Decision Records](adr/README.md): technical choices.
+- [Decision Records](dr/README.md): domain, product and compliance choices.
+
+Terms are defined in the [glossary](glossary.md).
 
 ## Open questions
 

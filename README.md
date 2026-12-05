@@ -27,7 +27,7 @@ Work in progress. So far there is project tooling, CI, docs and a Companies Hous
 - Audit log of every tool call, source and decision
 - Evals for retrieval quality, memo faithfulness and screening accuracy
 
-See [docs/design.md](docs/design.md) for goals, decisions and open questions.
+See [docs/design.md](docs/design.md) for goals and open questions, the [glossary](docs/glossary.md) for terms, and the [architecture](docs/adr/README.md) and [domain](docs/dr/README.md) decision records.
 
 ## How to run
 
