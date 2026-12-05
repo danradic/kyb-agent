@@ -101,5 +101,6 @@ Terms are defined in the [glossary](glossary.md).
 - Which public AML policy documents go into the RAG corpus?
 - How should evals score memo faithfulness?
 - How will name matching handle aliases and transliterations?
+- Which officer fields does screening need to tell a name match from a target match?
 - How will we detect reviewers approving without checking?
 - What are the targets for eval pass rate, run count, loop cap and sanctions false negatives?

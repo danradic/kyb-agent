@@ -21,9 +21,9 @@ Reviewed retrospectively on 2026-12-05; these were not recorded as weighed at th
 
 ## Decision
 
-A human approves or rejects every case. The model never has a tool that can approve or reject. Automated onboarding decisions are a non-goal.
+A human approves or rejects every case. The model never has a tool that can approve or reject (recorded 2026-12-02). Automated onboarding decisions are a non-goal.
 
-A human on every case over either, because errors are high-stakes and each decision needs someone accountable.
+Retrospective comparison (2026-12-05): a human on every case over either, because errors are high-stakes and each decision needs someone accountable.
 
 ## Consequences
 

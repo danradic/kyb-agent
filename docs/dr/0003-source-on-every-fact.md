@@ -23,8 +23,8 @@ Reviewed retrospectively on 2026-12-05; these were not recorded as weighed at th
 
 Every fact a tool returns carries a source URL and a `retrieved_at` timestamp.
 
-A source on each fact over these because each claim can then be checked by code, and the model cannot make up where a fact came from.
+Retrospective comparison (2026-12-05): a source on each fact over these so that code will be able to check that a citation exists.
 
 ## Consequences
 
-Models require a `SourceRef`. A Companies House source URL is an API request that needs a key to open.
+This cannot show that a memo reads a source correctly. Models require a `SourceRef`. A Companies House source URL is an API request that needs a key to open.

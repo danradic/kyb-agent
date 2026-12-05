@@ -16,14 +16,15 @@ The repo is public.
 
 Reviewed retrospectively on 2026-12-05; these were not recorded as weighed at the time.
 
-- Real company data.
+- Real customer or case data.
 - Anonymised customer data.
+- Real companies as test fixtures.
 
 ## Decision
 
 Use only public data and made-up test companies. No real customer data.
 
-Made-up companies over either because the repo is public and neither can be safely published here: officer data is personal data, and anonymisation can fail.
+Retrospective comparison (2026-12-05): made-up companies over these because the repo is public. Customer data must not be published and anonymisation can fail; real companies as fixtures would put officers' personal data in the repo. The live check queries one real company but stores nothing.
 
 ## Consequences
 

@@ -23,7 +23,7 @@ Reviewed retrospectively on 2026-12-05; these were not recorded as weighed at th
 
 An officer lookup returns every officer, including resigned ones, or raises an error. Never a partial list.
 
-Failing over a partial list because a missing officer could be missed in screening, and a flag can be ignored.
+Retrospective comparison (2026-12-05): failing over a partial list because a missing officer could be missed in screening, and a flag can be ignored.
 
 ## Consequences
 

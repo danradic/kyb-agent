@@ -24,7 +24,7 @@ Reviewed retrospectively on 2026-12-05; these were not recorded as weighed at th
 
 Use the Companies House Public Data API first. It is a public register with officer data and stated reuse terms.
 
-The API over OpenCorporates because of the paid plans, over GLEIF because it covers only entities with an LEI, and over the bulk snapshot because that is monthly and does not list officers.
+Retrospective comparison (2026-12-05): The API over OpenCorporates because its API plans are paid (it offers free access to some public-benefit users), over GLEIF because its data is about entities with an LEI, and over the bulk snapshot because that is a monthly file of basic company data, with no officer data described.
 
 ## Consequences
 
