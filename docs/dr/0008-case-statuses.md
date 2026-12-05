@@ -19,9 +19,9 @@ A planned case needs statuses. No official standard was found: the UK regulation
 
 ## Decision
 
-The first option, because it follows established vendor flows more closely, which the project owner prefers.
+The first option, because it follows vendor status naming more closely, which the project owner prefers.
 
-The sample was small ([HIFI](https://docs.hifi.com/kyc/kyb-status), [Tazapay](https://support.tazapay.com/what-do-tazapay-kyb-statuses-mean), [Bridge](https://support.bridge.xyz/articles/6523574169-what-kyc-and-kyb-statuses-should-i-expect), read 2026-12-05) and none of them uses exactly this set.
+The sample was small ([HIFI](https://docs.hifi.com/kyc/kyb-status), [Tazapay](https://support.tazapay.com/what-do-tazapay-kyb-statuses-mean), [Bridge](https://support.bridge.xyz/articles/6523574169-what-kyc-and-kyb-statuses-should-i-expect), read 2026-12-05) and none of them uses exactly this set. Vendors differ in meaning as well as names: Tazapay uses "Pending" when more documents or answers are needed, which here is `INFORMATION_REQUESTED`.
 
 ## Consequences
 
