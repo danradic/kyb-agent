@@ -16,7 +16,7 @@ The project's shared language. Use these terms in docs and code. "Planned" means
 | Sanctions screening | Planned. Checking names connected to a case against sanctions lists such as the [UK Sanctions List][uksl]. | A registry lookup, or a full risk assessment. | None |
 | Match | Planned. A screening result where details resemble a listed one. OFSI distinguishes a [name match from a target match][ofsi]: a name match alone does not show it is the same party. | Confirmation that the party is sanctioned. | None |
 | Risk memo | Planned. A drafted, explainable assessment of a case that cites its evidence and policy. | A decision. | None |
-| Analyst | The human who reviews a case and approves or rejects it. | The model. | None |
+| Analyst | Planned role. The human who reviews a case and approves or rejects it. | The model. | None |
 | Approval gate | Planned. The step where an analyst must approve or reject before there is any decision. | A tool the model can call: it has none that approves or rejects. | None |
 | Audit log | Planned. An append-only record of tool calls, sources and decisions. | Application logs, or the [legal record-keeping duty][reg40], which it does not claim to meet. | None |
 | Eval | Planned. A repeatable test of model output, measured against [defined success criteria][evals]. | A unit test of deterministic code. | None |
@@ -25,6 +25,7 @@ The project's shared language. Use these terms in docs and code. "Planned" means
 
 Noted, not yet changed.
 
+- The design doc says "sanctions hits" for what this glossary calls a match.
 - The company number is `Company.number` on one model and `company_number` on `OfficerList` and in `CompanyRegistry`.
 - Docs also say "human" and "reviewer" for the analyst.
 - "Evidence" appears in docs and the `models.py` docstring, but there is no `Evidence` type.
