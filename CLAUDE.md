@@ -9,7 +9,15 @@ A KYB (Know Your Business) compliance assistant. It gathers registry and sanctio
   - `config.py`: settings from the environment
   - `registry/`: registry interface and Companies House client
 - `tests/`: tests
-- `docs/design.md`: design, component status, decisions log
+- `docs/design.md`: design, component status, open questions
+- `docs/glossary.md`: domain terms
+- `docs/adr/`, `docs/dr/`: decision records
+
+## Terms and decisions
+
+- Use the terms in `docs/glossary.md`. Add a new domain term there in the same change, and mark it planned if not built.
+- Record a technical choice in `docs/adr/`, and a domain, product or compliance choice in `docs/dr/`. Copy `template.md` and add a row to the index.
+- Record the reasons and options actually weighed. Label any added later as retrospective, with the date. Ask if unsure. No records for undecided questions.
 
 ## Planned architecture
 
