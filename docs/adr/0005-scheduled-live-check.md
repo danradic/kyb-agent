@@ -28,4 +28,4 @@ Retrospective comparison (2026-12-05): a live check over replayed recordings or 
 
 ## Consequences
 
-A second API key is stored in GitHub. Logs are public, so output is minimal.
+A second API key is stored in GitHub. Logs are public, so output is minimal. Each run, including the weekly one, waits for the owner's approval, which protects the key; an unapproved run checks nothing. The check looks up one company, so its coverage is narrow.

@@ -42,7 +42,7 @@ flowchart LR
 
 Automated tests use mocked responses written from the official specification. A manual live lookup on 2026-12-02 (one dissolved company: profile and two pages of officers) succeeded. Live error responses have not been checked.
 
-`src/kyb_agent/live_check.py` repeats that lookup from `.github/workflows/live-registry-check.yml`, weekly or on demand, with the key held in a GitHub environment limited to `main`. Its first run, on 2026-12-02, passed.
+`src/kyb_agent/live_check.py` repeats that lookup from `.github/workflows/live-registry-check.yml`, weekly or on demand, with the key held in a GitHub environment limited to `main`. Every run waits for the owner's approval. Its first run, on 2026-12-02, passed.
 
 | Component | Status |
 |---|---|
