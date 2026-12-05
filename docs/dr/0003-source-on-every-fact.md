@@ -27,4 +27,4 @@ Retrospective comparison (2026-12-05): a source on each fact over these so that 
 
 ## Consequences
 
-This cannot show that a memo reads a source correctly. Models require a `SourceRef`. A Companies House source URL is an API request that needs a key to open.
+This cannot show that a memo reads a source correctly. Pydantic models require a `SourceRef`. A Companies House source URL is an API request that needs a key to open.

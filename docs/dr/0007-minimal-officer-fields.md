@@ -23,7 +23,7 @@ Reviewed retrospectively on 2026-12-05; these were not recorded as weighed at th
 
 An officer record holds only name, role, appointment and resignation dates, and source: what is needed to identify the appointment.
 
-Retrospective comparison (2026-12-05): minimal fields over either because the data is personal, and UK GDPR [data minimisation](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/) limits it to what is necessary.
+Retrospective comparison (2026-12-05): minimal fields over either because the data is personal, and UK GDPR [data minimisation](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/) limits it to what is necessary. The field list may grow if screening shows it needs more.
 
 ## Consequences
 

@@ -24,7 +24,7 @@ Reviewed retrospectively on 2026-12-05; these were not recorded as weighed at th
 
 Scan with gitleaks in pre-commit and in CI.
 
-Retrospective comparison (2026-12-05): gitleaks over GitHub scanning alone because it runs before a commit and in our own CI. GitHub secret scanning and push protection are also enabled on this repo and complement it. Over detect-secrets because CI scans the full history and a new repo needs no baseline. TruffleHog could also do this job; its verification was not needed.
+Retrospective comparison (2026-12-05): gitleaks over GitHub scanning alone because it runs before a commit and in our own CI. GitHub secret scanning and push protection are also enabled on this repo and complement it. Over detect-secrets because CI scans the full history and a new repo needs no baseline. TruffleHog could also do this job; on review, its verification is not needed here.
 
 ## Consequences
 

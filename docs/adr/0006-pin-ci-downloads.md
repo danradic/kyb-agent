@@ -30,4 +30,4 @@ Retrospective comparison (2026-12-05): a lockfile is stronger, as it also covers
 
 ## Consequences
 
-The gitleaks checksum must be updated with its version, and Dependabot does not track either value. A workflow lockfile is worth revisiting.
+The gitleaks checksum must be updated with its version, and Dependabot does not track either value. GitHub raises no Dependabot vulnerability alerts for actions pinned to hashes. A workflow lockfile is worth revisiting.

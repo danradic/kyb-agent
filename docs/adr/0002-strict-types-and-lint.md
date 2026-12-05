@@ -24,7 +24,7 @@ Reviewed retrospectively on 2026-12-05; these were not recorded as weighed at th
 
 Run pyright in strict mode and ruff from day one.
 
-Retrospective comparison (2026-12-05): pyright over mypy is a close call, as mypy also has a strict mode; pyright was kept for its focus on standards and performance. [Ruff](https://docs.astral.sh/ruff/) over separate tools because it replaces them with one.
+Retrospective comparison (2026-12-05): pyright over mypy is a close call, as mypy also has a strict mode; on review, pyright is preferred for its focus on standards and performance. [Ruff](https://docs.astral.sh/ruff/) over separate tools because it replaces them with one.
 
 ## Consequences
 
