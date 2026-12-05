@@ -21,7 +21,8 @@ Work in progress. So far there is project tooling, CI, docs and a Companies Hous
 
 ## Planned architecture
 
-- Tool calling for company registry lookup and sanctions screening
+- A [case flow](docs/design.md#case-flow) controlled by code, including registry lookup and sanctions screening
+- Tool calling for a bounded, read-only agent step that follows up gaps
 - RAG over public AML policy documents
 - Human approval gate: nothing is decided without an analyst
 - Audit log of every tool call, source and decision

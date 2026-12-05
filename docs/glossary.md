@@ -13,6 +13,8 @@ The project's shared language. Use these terms in docs and code. "Planned" means
 | Source reference | The URL a fact was retrieved from and when (`retrieved_at`). | A link anyone can open: Companies House API URLs need a key. | `SourceRef` |
 | Evidence | Facts gathered about a case, each with a source reference. | The model's own statements or conclusions. | No single type; `models.py` |
 | Case | Planned. One company under review, from its company number to the analyst's decision. | The company itself. | None |
+| Case state | Planned. Where a case is in the [case flow](design.md#case-flow), such as awaiting review. Set by code and analyst actions. | A risk rating, or the company's registry status. | None |
+| Gap | Planned. Evidence a case needed but could not get, such as from a failed lookup. | A lookup that completed and found nothing. | None |
 | Sanctions screening | Planned. Checking names connected to a case against sanctions lists such as the [UK Sanctions List][uksl]. | A registry lookup, or a full risk assessment. | None |
 | Match | Planned. A screening result where details resemble a listed one. OFSI distinguishes a [name match from a target match][ofsi]: a name match alone does not show it is the same party. | Confirmation that the party is sanctioned. | None |
 | Risk memo | Planned. A drafted, explainable assessment of a case that cites its evidence and policy. | A decision. | None |

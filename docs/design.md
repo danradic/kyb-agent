@@ -24,16 +24,15 @@ Only the company registry client is built. It is not yet connected to a model. E
 
 ```mermaid
 flowchart LR
-    case[Case: company number] --> agent["Agent loop (planned)"]
-    agent --> registry["Companies House client (built)"]
-    agent --> sanctions["Sanctions screening (planned)"]
-    agent --> policy["Policy retrieval (planned)"]
-    registry --> memo["Risk memo draft (planned)"]
-    sanctions --> memo
-    policy --> memo
-    memo --> gate{"Human approve or reject (planned)"}
-    agent -.-> log[("Audit log (planned)")]
-    gate -.-> log
+    case["Case: company number (planned)"] --> registry["Companies House client (built)"]
+    registry --> sanctions["Sanctions screening (planned)"]
+    sanctions --> rules["Risk rules (planned)"]
+    rules --> policy["Policy retrieval (planned)"]
+    policy --> memo["Risk memo draft (planned)"]
+    memo --> check["Citation checks (planned)"]
+    check --> gate{"Analyst review (planned)"}
+    gate -. more information .-> registry
+    followup["Gap follow-up agent (planned)"] -. read-only lookups .-> registry
 ```
 
 - `src/kyb_agent/models.py`: `Company`, `Officer` and `OfficerList` each carry a required `SourceRef` (URL and `retrieved_at`). The URL is the API request, which needs a key to open.
@@ -54,6 +53,66 @@ Automated tests use mocked responses written from the official specification. A 
 | Human approval gate | Planned |
 | Audit log | Planned |
 | Evals | Planned |
+
+## Case flow
+
+Planned: no step below is connected, and only the registry lookups in step 2 exist. This is a simplified flow, not a complete due diligence process; for example, it has no ongoing monitoring.
+
+Code will control the order of the steps, so a model cannot skip a check.
+
+| # | Step | Done by |
+|---|---|---|
+| 1 | Open a case from a company number | Code |
+| 2 | Fetch the company profile and officers (later, people with significant control) | Code |
+| 3 | Screen names against sanctions lists | Code finds candidate matches. A model may later suggest which look unrelated, but dismisses none |
+| 4 | Apply risk rules, such as company status and ownership thresholds | Code |
+| 5 | Retrieve relevant policy passages | Retrieval (RAG) |
+| 6 | Draft the risk memo as claims, each citing evidence or policy | Model |
+| 7 | Check the citations | Code rejects missing or unknown ones. A second model call checks that the source supports the claim |
+| 8 | Approve, reject or request more information | Analyst |
+
+A bounded agent step may later follow up gaps, such as looking up a corporate officer's own company, with read-only tools and a capped loop. It will have no tool that approves, rejects or changes a case state.
+
+A failed or incomplete lookup will appear in the memo as a gap, never as "nothing found". Every step will be written to the audit log.
+
+### Case states
+
+Planned. Code and analyst actions will set the state; a model never will.
+
+```mermaid
+stateDiagram-v2
+    [*] --> OPEN
+    OPEN --> GATHERING
+    GATHERING --> DRAFTING
+    GATHERING --> FAILED
+    DRAFTING --> AWAITING_REVIEW
+    DRAFTING --> FAILED
+    FAILED --> GATHERING
+    AWAITING_REVIEW --> APPROVED
+    AWAITING_REVIEW --> REJECTED
+    AWAITING_REVIEW --> INFO_REQUESTED
+    INFO_REQUESTED --> GATHERING
+    APPROVED --> [*]
+    REJECTED --> [*]
+```
+
+| State | Meaning |
+|---|---|
+| `OPEN` | Created from a company number |
+| `GATHERING` | Steps 2 to 5 are running |
+| `DRAFTING` | Steps 6 and 7 are running |
+| `AWAITING_REVIEW` | Waiting for the analyst |
+| `INFO_REQUESTED` | The analyst wants more evidence |
+| `APPROVED` | Analyst decision; final |
+| `REJECTED` | Analyst decision; final |
+| `FAILED` | No usable memo could be produced; can be retried |
+
+- Only an analyst action can move a case to `APPROVED` or `REJECTED`, and only from `AWAITING_REVIEW`.
+- Any transition not in the diagram is an error.
+- Each transition will be logged: from, to, who and when.
+- A decided case does not reopen. A later review is a new case.
+- Gaps and possible matches are data on a case, not states. A case with gaps can reach review if the memo shows them.
+- A risk rating, if any, belongs to the memo, not the case state.
 
 ## Model limitations and mitigations
 
@@ -99,6 +158,8 @@ Terms are defined in the [glossary](glossary.md).
 
 - Which sanctions lists, and which further company registries, are usable under their terms?
 - Which public AML policy documents go into the RAG corpus?
+- Can an analyst approve a case with gaps, for example when sanctions screening did not complete?
+- Is a separate escalation to a second reviewer needed?
 - How should evals score memo faithfulness?
 - How will name matching handle aliases and transliterations?
 - Which officer fields does screening need to tell a name match from a target match?
