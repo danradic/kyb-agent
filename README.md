@@ -12,9 +12,13 @@ Work in progress. So far there is project tooling, CI, docs and a Companies Hous
 |---|---|
 | Project tooling and CI | Done |
 | Company registry lookup | In progress |
+| Case flow and states | Planned |
 | Sanctions screening | Planned |
+| Risk rules | Planned |
 | Policy retrieval (RAG) | Planned |
 | Risk memo drafting | Planned |
+| Citation checks | Planned |
+| Gap follow-up agent | Planned |
 | Human approval gate | Planned |
 | Audit log | Planned |
 | Evals | Planned |
